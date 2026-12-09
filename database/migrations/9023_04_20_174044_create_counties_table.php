@@ -13,11 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('counties', function (Blueprint $table) {
-            $table->id();
-            $table->string('county_name');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('counties')) {
+            Schema::create('counties', function (Blueprint $table) {
+                $table->id();
+                $table->string('county_name');
+                $table->timestamps();
+            });
+        }
     }
 
     /**

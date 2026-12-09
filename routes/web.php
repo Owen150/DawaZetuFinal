@@ -162,6 +162,6 @@ Route::group(['middleware' => ['auth', 'twofactor']], function () {
     Route::post('/upload-file', [FileUploadController::class, 'fileUpload'])->name('fileUpload');
 });
 
-Route::get('/supplierlogin', [AuthSuppliersController::class, 'index'])->name('index');
-Route::post('/supplierlogin', [AuthSuppliersController::class, 'login'])->name('login');
+Route::get('/supplierlogin', [AuthSuppliersController::class, 'index'])->name('supplier.login');
+Route::post('/supplierlogin', [AuthSuppliersController::class, 'login'])->name('supplier.login.submit');
 Auth::routes();

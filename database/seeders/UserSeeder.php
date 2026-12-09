@@ -24,7 +24,8 @@ class UserSeeder extends Seeder
             'role' => 'admin',
             'designation' => 'M',
             'employee_number' => 'EM 1234',
-            'phone_number' => '+254715100539'
+            'phone_number' => '+254715100539',
+            'changed_password' => 1
         ]);
 
         /*

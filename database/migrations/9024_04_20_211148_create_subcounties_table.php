@@ -13,13 +13,15 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('subcounties', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('county_id');
-            $table->string('subcounty_name');
-            $table->foreign('county_id')->references('id')->on('counties');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('subcounties')) {
+            Schema::create('subcounties', function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('county_id');
+                $table->string('subcounty_name');
+                $table->foreign('county_id')->references('id')->on('counties');
+                $table->timestamps();
+            });
+        }
     }
 
     /**

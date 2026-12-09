@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('locations')) {
             Schema::create('locations', function (Blueprint $table) {
                 $table->id();
                 $table->unsignedBigInteger('county_id');
@@ -26,6 +27,7 @@ return new class extends Migration
     
                 $table->timestamps();
             });
+        }
         
     }
 

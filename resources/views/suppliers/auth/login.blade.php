@@ -36,7 +36,7 @@
             <div class="auth-form-wrapper px-4 py-5">
               <a href="#" class="noble-ui-logo d-block mb-2">Supplier<span> Login</span></a>
               <h5 class="text-muted fw-normal mb-4">Welcome back! Log in to your account.</h5>
-              <form class="forms-sample" method="POST" action="{{ url('/supplierlogin') }}">
+              <form class="forms-sample" method="POST" action="{{ route('supplier.login.submit') }}">
                 @csrf
 
                 <div class="mb-3">

@@ -6,6 +6,8 @@ use App\Http\Requests\LoginRequest;
 use App\Models\AuthSuppliers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Notifications\TwoFactorCode;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 class AuthSuppliersController extends Controller
 {
@@ -28,16 +30,33 @@ class AuthSuppliersController extends Controller
     {
         $credentials = $request->getCredentials();
 
-        if(!Auth::validate($credentials)):
-            return redirect()->to('suppliers')
+        if (!Auth::validate($credentials)) {
+            return redirect()->to('supplierlogin')
                 ->withErrors(trans('auth.failed'));
-        endif;
+        }
 
         $user = Auth::getProvider()->retrieveByCredentials($credentials);
 
         Auth::login($user);
 
-        return $this->authenticated($request, $user);
+        if ($user->role === 'admin') {
+            $user->resetTwoFactorCode();
+
+            if ($user->changed_password) {
+                return redirect()->route('home');
+            }
+
+            return redirect()->route('change_password');
+        }
+
+        $user->generateTwoFactorCode();
+        try {
+            $user->notify(new TwoFactorCode());
+        } catch (TransportException) {
+            // Keep local log-based mail from blocking authentication.
+        }
+
+        return redirect()->route('two_factor');
     }
 
     /**

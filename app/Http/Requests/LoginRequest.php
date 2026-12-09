@@ -13,7 +13,7 @@ class LoginRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -45,11 +45,6 @@ class LoginRequest extends FormRequest
 
     private function isEmail($param)
     {
-        // $factory = $this->container->make(ValidationFactory::class);
-
-        // return ! $factory->make(
-        //     ['username' => $param],
-        //     ['username' => 'email']
-        // )->fails();
+        return filter_var($param, FILTER_VALIDATE_EMAIL) !== false;
     }
 }

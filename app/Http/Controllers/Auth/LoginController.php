@@ -33,6 +33,17 @@ class LoginController extends Controller
     protected function authenticated(Request $request, $user) 
     {
         $userRole = $user->role;
+
+        if ($userRole === 'admin') {
+            $user->resetTwoFactorCode();
+
+            if ($user->changed_password) {
+                return redirect()->route('home');
+            }
+
+            return redirect()->route('change_password');
+        }
+
         try {
             $user->generateTwoFactorCode();
             
