@@ -17,7 +17,7 @@ License: For each use you must have a valid license purchased only from above li
 	<meta name="author" content="NobleUI">
 	<meta name="keywords" content="nobleui, bootstrap, bootstrap 5, bootstrap5, admin, dashboard, template, responsive, css, sass, html, laravel, theme, front-end, ui kit, web">
 
-  <title>NobleUI - Laravel Admin Dashboard Template</title>
+  <title>DawaZetu | Secure Sign In</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,13 +39,12 @@ License: For each use you must have a valid license purchased only from above li
 
   <!-- common css -->
   <link href="{{ asset('css/app.css') }}" rel="stylesheet" />
+  <link href="{{ asset('css/dawazetu.css') }}" rel="stylesheet" />
   <!-- end common css -->
 
   @stack('style')
 </head>
 <body data-base-url="{{url('/')}}">
-
-  <script src="{{ asset('assets/js/spinner.js') }}"></script>
 
   <div class="main-wrapper" id="app">
     <div class="page-wrapper full-page">
@@ -61,10 +60,6 @@ License: For each use you must have a valid license purchased only from above li
     <!-- plugin js -->
     @stack('plugin-scripts')
     <!-- end plugin js -->
-
-    <!-- common js -->
-    <script src="{{ asset('assets/js/template.js') }}"></script>
-    <!-- end common js -->
 
     @stack('custom-scripts')
 </body>

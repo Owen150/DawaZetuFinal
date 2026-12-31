@@ -17,7 +17,7 @@ License: For each use you must have a valid license purchased only from above li
 	<meta name="author" content="NobleUI">
 	<meta name="keywords" content="nobleui, bootstrap, bootstrap 5, bootstrap5, admin, dashboard, template, responsive, css, sass, html, laravel, theme, front-end, ui kit, web">
 
-  <title>NobleUI - Laravel Admin Dashboard Template</title>
+  <title>DawaZetu | Supply &amp; Medicine Management</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,7 @@ License: For each use you must have a valid license purchased only from above li
 
   <!-- common css -->
   <link href="{{ asset('css/app.css') }}" rel="stylesheet" />
+  <link href="{{ asset('css/dawazetu.css') }}" rel="stylesheet" />
   <!-- end common css -->
 
   @stack('style')
@@ -47,8 +48,6 @@ License: For each use you must have a valid license purchased only from above li
   <script src="https://kit.fontawesome.com/1d1bb0c2f2.js" crossorigin="anonymous"></script>
 </head>
 <body data-base-url="{{url('/')}}" class="sidebar-dark navbar-dark">
-
-  <script src="{{ asset('assets/js/spinner.js') }}"></script>
 
   <div class="main-wrapper" id="app">
     @include('layouts.sidebar')
@@ -66,6 +65,7 @@ License: For each use you must have a valid license purchased only from above li
 
     <!-- base js -->
     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/feather-icons/feather.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
