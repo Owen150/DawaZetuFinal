@@ -4,6 +4,7 @@ use App\Http\Controllers\AllocatedBudgetController;
 use App\Http\Controllers\AuthSuppliersController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryTypeController;
+use App\Http\Controllers\ChatAssistantController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CountyTopUpRequestController;
 use App\Http\Controllers\CpController;
@@ -47,6 +48,10 @@ use Illuminate\Support\Facades\Auth;
 Route::get('/', function () {
     return redirect('/login');
 });
+
+Route::post('/chat-assistant', [ChatAssistantController::class, 'respond'])
+    ->middleware('throttle:30,1')
+    ->name('chat.assistant');
 
 
 

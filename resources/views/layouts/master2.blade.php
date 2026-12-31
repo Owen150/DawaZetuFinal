@@ -62,5 +62,7 @@ License: For each use you must have a valid license purchased only from above li
     <!-- end plugin js -->
 
     @stack('custom-scripts')
+    @include('partials.chat-assistant')
+    <script src="{{ asset('js/dawazetu-chat.js') }}"></script>
 </body>
 </html>
