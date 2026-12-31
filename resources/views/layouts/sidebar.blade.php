@@ -14,8 +14,6 @@
   @endphp
   <div class="sidebar-body">
     <ul class="nav">
-      <li class="nav-item nav-category">Main</li>
-      
 
         {{--- admin dashboard ---}}
         @if ($userRole == 'admin' || $userRole == 'cp' || $userRole == 'cd' || $userRole == 'co' || $userRole == 'ee')
@@ -47,7 +45,6 @@
         </li>
         @endif
       
-      <li class="nav-item nav-category">Components</li>
       {{--
       <li class="nav-item {{ active_class(['email/*']) }}">
         <a class="nav-link" data-bs-toggle="collapse" href="#email" role="button" aria-expanded="{{ is_active_route(['email/*']) }}" aria-controls="email">
@@ -288,7 +285,6 @@
       </li>
       @endif
       
-      <li class="nav-item nav-category"></li>
       {{---
       <li class="nav-item {{ active_class(['ui-components/*']) }}">
         <a class="nav-link" data-bs-toggle="collapse" href="#uiComponents" role="button" aria-expanded="{{ is_active_route(['ui-components/*']) }}" aria-controls="uiComponents">
